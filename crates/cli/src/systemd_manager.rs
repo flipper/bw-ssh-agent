@@ -28,6 +28,13 @@ pub trait SystemdManager {
         force: bool,
     ) -> Result<(bool, Vec<(String, String, String)>)>;
 
+    fn reenable_unit_files(
+        &self,
+        files: Vec<&str>,
+        runtime: bool,
+        force: bool,
+    ) -> Result<(bool, Vec<(String, String, String)>)>;
+
     fn disable_unit_files(
         &self,
         files: Vec<&str>,

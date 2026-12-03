@@ -1,12 +1,15 @@
 [Unit]
 Description=Bitwarden-backed SSH agent
-After=dbus.service
+PartOf=graphical-session.target
+After=graphical-session.target
 
 [Service]
 Type=notify
 NotifyAccess=main
+ExecStartPre=/usr/bin/gdbus wait --session --activate org.freedesktop.secrets --timeout 0 org.freedesktop.secrets
 ExecStart=$BIN_PATH$ agent
+TimeoutStartSec=infinity
 Restart=always
 
 [Install]
-WantedBy=default.target
+WantedBy=graphical-session.target

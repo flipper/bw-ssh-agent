@@ -101,6 +101,8 @@ Optional flag:
 
 Automatic setup for systemd: installs and starts `bw-ssh-agent` as a user service.
 
+The service starts with your graphical session (`graphical-session.target`) and waits until a Secret Service provider (`org.freedesktop.secrets`, e.g. KWallet or GNOME Keyring) is available, so it never delays login.
+
 After running install, reboot your system to apply all changes.
 
 ### `bw-ssh-agent uninstall`

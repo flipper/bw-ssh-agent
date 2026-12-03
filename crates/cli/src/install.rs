@@ -54,7 +54,7 @@ async fn enable_and_restart_systemd_service() -> anyhow::Result<()> {
     let _ = proxy.reload().await?;
     log::info!("Reloaded systemd manager");
 
-    let r = proxy.enable_unit_files(Vec::from(&[UNIT_SYSTEMD_NAME]), false, true).await?;
+    let r = proxy.reenable_unit_files(Vec::from(&[UNIT_SYSTEMD_NAME]), false, true).await?;
     if !r.0 {
         log::error!("Failed to enable service");
         return Ok(());
